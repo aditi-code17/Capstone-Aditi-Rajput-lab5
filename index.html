@@ -1,0 +1,691 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eatsly - Food Delivery Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip to main content for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Eatsly Home">
+        <span class="logo-mark" aria-hidden="true">E</span>Eatsly<span class="logo-dot">.</span>
+      </a>
+      <!-- CSS-only Mobile Menu Toggle -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" />
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#restaurants">Restaurants</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#app">App</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#signup" class="btn btn-outline">Login</a>
+        <a href="#signup" class="btn btn-primary">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / Banner Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">Curated Culinary Delivery</span>
+          <h1>Delicious food, delivered to you</h1>
+          <p class="hero-tagline">
+            Order from your favorite restaurants and get your meal delivered fast, fresh, and hot.
+            Discover the best food in your city with Eatsly!
+          </p>
+          <a href="#categories" class="btn btn-primary btn-lg">Order Now</a>
+        </div>
+        <div class="hero-media">
+          <img
+            src="images/image4.jpeg"
+            alt="Hot cheesy pizza topped with pepperoni, mushrooms, olives, and bell peppers"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Search Bar -->
+    <section class="search-wrapper" aria-label="Search restaurants by location and category">
+      <div class="container">
+        <form class="search-bar" action="#restaurants" method="get">
+          <div class="search-field">
+            <label for="location-input" class="sr-only">Enter your location</label>
+            <input
+              type="text"
+              id="location-input"
+              name="location"
+              placeholder="Enter your location (e.g., New Delhi, Mumbai)"
+              required
+            />
+          </div>
+          <div class="search-field">
+            <label for="category-select" class="sr-only">Food Category</label>
+            <select id="category-select" name="category">
+              <option value="all">All Categories</option>
+              <option value="pizza">Pizza</option>
+              <option value="burgers">Burgers</option>
+              <option value="sushi">Sushi</option>
+              <option value="indian">Indian</option>
+              <option value="chinese">Chinese</option>
+              <option value="desserts">Desserts</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary search-btn">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Browse by Category Section (Pure CSS Interactive Tabs) -->
+    <section id="categories" class="section categories-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Browse by Category</h2>
+          <p class="section-subtitle">Click any category below to explore dishes &amp; prices</p>
+        </div>
+
+        <div class="category-tabs">
+          <!-- Hidden Radio Inputs for Pure CSS Tab Switching -->
+          <input type="radio" name="category-tab" id="tab-pizza" class="cat-radio" checked />
+          <input type="radio" name="category-tab" id="tab-burgers" class="cat-radio" />
+          <input type="radio" name="category-tab" id="tab-sushi" class="cat-radio" />
+          <input type="radio" name="category-tab" id="tab-indian" class="cat-radio" />
+          <input type="radio" name="category-tab" id="tab-chinese" class="cat-radio" />
+          <input type="radio" name="category-tab" id="tab-desserts" class="cat-radio" />
+
+          <!-- Category Cards (Labels) -->
+          <div class="categories-grid">
+            <label for="tab-pizza" class="category-card label-pizza">
+              <span class="category-icon" aria-hidden="true">🍕</span>
+              <h3>Pizza</h3>
+            </label>
+            <label for="tab-burgers" class="category-card label-burgers">
+              <span class="category-icon" aria-hidden="true">🍔</span>
+              <h3>Burgers</h3>
+            </label>
+            <label for="tab-sushi" class="category-card label-sushi">
+              <span class="category-icon" aria-hidden="true">🍣</span>
+              <h3>Sushi</h3>
+            </label>
+            <label for="tab-indian" class="category-card label-indian">
+              <span class="category-icon" aria-hidden="true">🍛</span>
+              <h3>Indian</h3>
+            </label>
+            <label for="tab-chinese" class="category-card label-chinese">
+              <span class="category-icon" aria-hidden="true">🥡</span>
+              <h3>Chinese</h3>
+            </label>
+            <label for="tab-desserts" class="category-card label-desserts">
+              <span class="category-icon" aria-hidden="true">🧁</span>
+              <h3>Desserts</h3>
+            </label>
+          </div>
+
+          <!-- Category Menu Panels -->
+          <div class="category-panels">
+            <!-- Pizza Panel -->
+            <div class="menu-panel panel-pizza">
+              <h3 class="panel-heading">Pizza Menu</h3>
+              <div class="menu-grid">
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/pizza-margherita.jpg"
+                    alt="Margherita Classica pizza with fresh basil"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Margherita Classica</h4>
+                      <span class="price">₹299</span>
+                    </div>
+                    <p>San Marzano tomato sauce, fresh mozzarella, and sweet basil.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/pizza-mushroom.jpg"
+                    alt="Truffle Mushroom artisan pizza"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Truffle Mushroom</h4>
+                      <span class="price">₹449</span>
+                    </div>
+                    <p>Roasted cremini mushrooms, white truffle oil, and aged parmesan.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/pizza-pepperoni.jpg"
+                    alt="Smoky Pepperoni pizza slice"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Smoky Pepperoni</h4>
+                      <span class="price">₹399</span>
+                    </div>
+                    <p>Crispy artisan pepperoni, chili honey drizzle, and mozzarella.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Burgers Panel -->
+            <div class="menu-panel panel-burgers">
+              <h3 class="panel-heading">Burgers Menu</h3>
+              <div class="menu-grid">
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/burger-smash.jpg"
+                    alt="Classic Smash Burger with melted cheddar"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Classic Smash Burger</h4>
+                      <span class="price">₹249</span>
+                    </div>
+                    <p>Double seared patty, melted cheddar, pickles, and house sauce.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/burger-chicken.jpg"
+                    alt="Crispy Peri-Peri Chicken burger on brioche bun"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Crispy Peri-Peri Chicken</h4>
+                      <span class="price">₹279</span>
+                    </div>
+                    <p>Buttermilk fried chicken, spicy slaw, and toasted brioche bun.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/burger-veggie.jpg"
+                    alt="Loaded Veggie Crunch burger with avocado"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Loaded Veggie Crunch</h4>
+                      <span class="price">₹199</span>
+                    </div>
+                    <p>Herb-crusted bean &amp; quinoa patty, avocado, and chipotle mayo.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Sushi Panel -->
+            <div class="menu-panel panel-sushi">
+              <h3 class="panel-heading">Sushi Menu</h3>
+              <div class="menu-grid">
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/sushi-nigiri.jpg"
+                    alt="Fresh Salmon Nigiri Set on slate plate"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Salmon Nigiri Set (6 pcs)</h4>
+                      <span class="price">₹649</span>
+                    </div>
+                    <p>Fresh Atlantic salmon over seasoned sushi rice with wasabi.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/sushi-dragon.jpg"
+                    alt="Dragon Roll sushi with avocado and glaze"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Dragon Roll (8 pcs)</h4>
+                      <span class="price">₹699</span>
+                    </div>
+                    <p>Tempura shrimp, creamy avocado, cucumber, and unagi glaze.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/sushi-maki.jpg"
+                    alt="Avocado and Mango Maki sushi rolls"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Avocado &amp; Mango Maki</h4>
+                      <span class="price">₹449</span>
+                    </div>
+                    <p>Sweet ripe mango, avocado, and toasted sesame seeds.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Indian Panel -->
+            <div class="menu-panel panel-indian">
+              <h3 class="panel-heading">Indian Menu</h3>
+              <div class="menu-grid">
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/indian-butter.jpg"
+                    alt="Butter Chicken curry served with garlic naan"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Butter Chicken &amp; Naan</h4>
+                      <span class="price">₹399</span>
+                    </div>
+                    <p>Creamy tomato-fenugreek gravy served with garlic butter naan.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/indian-paneer.jpg"
+                    alt="Paneer Tikka Masala in spiced curry bowl"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Paneer Tikka Masala</h4>
+                      <span class="price">₹349</span>
+                    </div>
+                    <p>Char-grilled cottage cheese cubes in spiced onion-tomato curry.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/indian-biryani.jpg"
+                    alt="Hyderabadi Dum Biryani with saffron rice"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Hyderabadi Dum Biryani</h4>
+                      <span class="price">₹379</span>
+                    </div>
+                    <p>Fragrant saffron basmati rice slow-cooked with spices and raita.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Chinese Panel -->
+            <div class="menu-panel panel-chinese">
+              <h3 class="panel-heading">Chinese Menu</h3>
+              <div class="menu-grid">
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/chinese-noodles.jpg"
+                    alt="Schezwan Hakka Noodles with vegetables"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Schezwan Hakka Noodles</h4>
+                      <span class="price">₹329</span>
+                    </div>
+                    <p>Wok-tossed noodles with crisp bell peppers, scallions, and chili oil.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/chinese-kungpao.jpg"
+                    alt="Kung Pao Chicken stir-fry with peanuts"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Kung Pao Chicken</h4>
+                      <span class="price">₹249</span>
+                    </div>
+                    <p>Stir-fried chicken with roasted peanuts, dried chilies, and soy glaze.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/chinese-dimsum.jpg"
+                    alt="Steamed Dim Sum dumplings in bamboo basket"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Steamed Dim Sum Basket</h4>
+                      <span class="price">₹269</span>
+                    </div>
+                    <p>6 handcrafted dumplings served with ginger-soy dipping sauce.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Desserts Panel -->
+            <div class="menu-panel panel-desserts">
+              <h3 class="panel-heading">Desserts Menu</h3>
+              <div class="menu-grid">
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/dessert-lava.jpg"
+                    alt="Belgian Chocolate Lava Cake with molten center"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Belgian Chocolate Lava Cake</h4>
+                      <span class="price">₹199</span>
+                    </div>
+                    <p>Warm dark chocolate cake with a molten fudge center and vanilla cream.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="images/dessert-tiramisu.jpg"
+                    alt="Classic Tiramisu Cup dusted with cocoa"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Classic Tiramisu Cup</h4>
+                      <span class="price">₹249</span>
+                    </div>
+                    <p>Espresso-soaked ladyfingers layered with whipped mascarpone.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+                <article class="menu-item">
+                  <img
+                    class="menu-item-img"
+                    src="https://www.ruchiskitchen.com/wp-content/uploads/2017/02/Rasmalai-recipe-01.jpg"
+                    alt="Saffron Rasmalai garnished with pistachios"
+                  />
+                  <div class="menu-item-body">
+                    <div class="menu-item-top">
+                      <h4>Saffron Rasmalai (2 pcs)</h4>
+                      <span class="price">₹149</span>
+                    </div>
+                    <p>Soft milk dumplings soaked in chilled cardamom-pistachio milk.</p>
+                    <a href="#signup" class="menu-order-link">Order Now &rarr;</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Restaurants Section -->
+    <section id="restaurants" class="section restaurants-section">
+      <div class="container">
+        <h2 class="section-title">Featured Restaurants</h2>
+        <div class="restaurants-grid">
+          <article class="restaurant-card">
+            <img
+              src="images/rest-pizza-palace.jpg"
+              alt="Interior dining area of Pizza Palace restaurant"
+            />
+            <div class="card-body">
+              <h3>Pizza Palace</h3>
+              <p class="cuisine">Pizza, Italian</p>
+              <p class="rating" aria-label="Rated 4.8 out of 5 stars">★ 4.8</p>
+            </div>
+          </article>
+
+          <article class="restaurant-card">
+            <img
+              src="images/rest-burger-hub.jpg"
+              alt="Gourmet burgers and fries from Burger Hub"
+            />
+            <div class="card-body">
+              <h3>Burger Hub</h3>
+              <p class="cuisine">Burgers, Fast Food</p>
+              <p class="rating" aria-label="Rated 4.6 out of 5 stars">★ 4.6</p>
+            </div>
+          </article>
+
+          <article class="restaurant-card">
+            <img
+              src="images/rest-sushi-world.jpg"
+              alt="Assorted fresh sushi platter from Sushi World"
+            />
+            <div class="card-body">
+              <h3>Sushi World</h3>
+              <p class="cuisine">Sushi, Japanese</p>
+              <p class="rating" aria-label="Rated 4.7 out of 5 stars">★ 4.7</p>
+            </div>
+          </article>
+
+          <article class="restaurant-card">
+            <img
+              src="images/rest-spice-route.jpg"
+              alt="Traditional Indian curry bowls from Spice Route"
+            />
+            <div class="card-body">
+              <h3>Spice Route</h3>
+              <p class="cuisine">Indian, Curry</p>
+              <p class="rating" aria-label="Rated 4.5 out of 5 stars">★ 4.5</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo Offers Section (using semantic aside) -->
+    <aside id="offers" class="section promo-section" aria-label="Promotional Offers">
+      <div class="container">
+        <h2 class="section-title">Promo Offers</h2>
+        <div class="promo-grid">
+          <div class="promo-card">
+            <span class="promo-icon" aria-hidden="true">🎉</span>
+            <p>Get 30% OFF on your first order!</p>
+          </div>
+          <div class="promo-card">
+            <span class="promo-icon" aria-hidden="true">🚚</span>
+            <p>Free delivery on orders above $20</p>
+          </div>
+          <div class="promo-card">
+            <span class="promo-icon" aria-hidden="true">🍔</span>
+            <p>Buy 1 Get 1 Free on Burgers every Friday</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section testimonials-section">
+      <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <img
+              class="avatar"
+              src="images/avatar-sarah.jpg"
+              alt="Portrait of customer Sarah M."
+            />
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              "Eatsly makes ordering food so easy and quick! The delivery is always on time and the food is hot."
+            </blockquote>
+            <p class="customer-name">Sarah M.</p>
+          </article>
+
+          <article class="testimonial-card">
+            <img
+              class="avatar"
+              src="images/avatar-james.jpg"
+              alt="Portrait of customer James L."
+            />
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              "Great selection of restaurants and amazing offers. Highly recommend to all food lovers!"
+            </blockquote>
+            <p class="customer-name">James L.</p>
+          </article>
+
+          <article class="testimonial-card">
+            <img
+              class="avatar"
+              src="images/avatar-priya.jpg"
+              alt="Portrait of customer Priya S."
+            />
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>
+              "The app is super user-friendly and the customer support is fantastic. Love Eatsly!"
+            </blockquote>
+            <p class="customer-name">Priya S.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get the App & Sign-Up / Inquiry Section -->
+    <section id="app" class="section app-section">
+      <div class="container app-grid">
+        <div class="app-info">
+          <h2>Get the Eatsly App</h2>
+          <p>
+            Order food on the go! Download our app for the best experience and exclusive app-only deals.
+          </p>
+          <div class="store-badges">
+            <a href="#signup" class="btn btn-dark">Google Play</a>
+            <a href="#signup" class="btn btn-dark">App Store</a>
+          </div>
+        </div>
+
+        <!-- Sign-up / Inquiry Form with accessible labels, required, and placeholders -->
+        <form id="signup" class="signup-form" action="#" method="post">
+          <h3>Join Eatsly for Exclusive Deals</h3>
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input
+              type="text"
+              id="full-name"
+              name="full_name"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="email-address">Email Address</label>
+            <input
+              type="email"
+              id="email-address"
+              name="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="favorite-cuisine">Favorite Cuisine</label>
+            <input
+              type="text"
+              id="favorite-cuisine"
+              name="cuisine"
+              placeholder="e.g., Pizza, Sushi, Indian"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Get 30% Off Now</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>Cities Served</h4>
+        <ul>
+          <li>New Delhi</li>
+          <li>Agra</li>
+          <li>Dehradun</li>
+          <li>Mumbai</li>
+          <li>Udaipur</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Email: <a href="mailto:support@eatsly.com">support@eatsly.com</a></p>
+        <p>Phone: <a href="tel:+1234567890">+1 234 567 890</a></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#" aria-label="Eatsly Website">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </a>
+          <a href="#" aria-label="Eatsly Twitter">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+            </svg>
+          </a>
+          <a href="#" aria-label="Eatsly Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Eatsly. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
