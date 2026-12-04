@@ -27,4 +27,4 @@ A responsive, semantic static website for **Eatsly** built using only **HTML5** 
 ## How to Open & View Locally
 1. Open the `Capstone_Project` folder in **VS Code**.
 2. Right-click `index.html` and select **Open with Live Server** (or double-click `index.html` to open it in your browser).
-3. **Optional GitHub Pages Link:** `https://aditi-code17.github.io/Capstone-Aditi Rajput-lab5/`
+3. **GitHub Pages Link:** `https://aditi-code17.github.io/Capstone-Aditi Rajput-lab5/`
